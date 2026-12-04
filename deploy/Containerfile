@@ -11,7 +11,7 @@ COPY proxyd/Cargo.toml proxyd/Cargo.lock ./
 COPY proxyd/src ./src
 RUN cargo build --release --locked && strip target/release/hrf
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 # Runs as root on purpose. Under rootless podman the container's root maps to
 # the invoking user on the host, which is who the udev rule grants access to;
 # any other user inside the container maps into the subuid range and cannot open
